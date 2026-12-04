@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-04T11:31:57.702Z",
         "reason": "Marca FitClub: la clase .text-brand reproduce el degradado del logo (styles/fitclub.md, ANALISIS-ESTETICA.md)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Header.astro"
+        ],
+        "createdAt": "2026-12-04T18:36:51.460Z",
+        "reason": "Claude: números del menú con el degradado de la marca, mismo criterio ya aceptado en index.astro y global.css"
       }
     ]
   }

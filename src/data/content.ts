@@ -5,11 +5,11 @@ export const opening = { label: "19 de diciembre", iso: "2026-12-19T09:00:00+00:
 
 /** Miedos de quien nunca ha ido a un gimnasio, con la respuesta del club. */
 export const fears = [
-  { q: "Nunca he pisado un gimnasio.", a: "Perfecto, así no traes vicios. Cada ejercicio tiene una versión para empezar y el coach te la enseña sobre la marcha." },
-  { q: "Me da vergüenza que me miren.", a: "Aquí entrenas acompañado por el equipo, con música, y cada uno a su ritmo." },
-  { q: "Tengo 60 años. O 70.", a: "Hay gente de todas las edades. Antes de empezar te preguntamos cómo estás y adaptamos lo que haga falta." },
-  { q: "Vengo de una lesión o tengo alguna molestia.", a: "Nos lo cuentas el primer día y el coach te da alternativas. Si tu médico o fisio te ha dado pautas, las seguimos." },
-  { q: "No conozco a nadie.", a: "Nadie conocía a nadie al principio. A la segunda semana ya tienes con quién quedarte a charlar en las mesas." },
+  { q: "Nunca he pisado un gimnasio", a: "Perfecto, así no traes vicios. Cada ejercicio tiene una versión para empezar y el coach te la enseña sobre la marcha." },
+  { q: "Me da vergüenza que me miren", a: "Aquí entrenas acompañado por el equipo, con música, y cada uno a su ritmo." },
+  { q: "Tengo 60 años. O 70", a: "Hay gente de todas las edades. Antes de empezar te preguntamos cómo estás y adaptamos lo que haga falta." },
+  { q: "Vengo de una lesión o tengo alguna molestia", a: "Nos lo cuentas el primer día y el coach te da alternativas. Si tu médico o fisio te ha dado pautas, las seguimos." },
+  { q: "No conozco a nadie", a: "Nadie conocía a nadie al principio. A la segunda semana ya tienes con quién quedarte a charlar en las mesas." },
 ];
 
 /** Lo que hace distinto al club. */
