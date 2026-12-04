@@ -51,7 +51,7 @@ const jsonLd = [
         </div>
       </div>
       <div class="hero__visual">
-        <div class="hero__frame">
+        <div class="hero__frame neon">
           <video class="hero__img" muted loop playsinline preload="metadata" poster={url("/video/hero-poster.webp")} aria-label="Clase en grupo bajo las luces LED en otro club de la familia FitClub" data-hero-video>
             <source src={url("/video/hero-led.mp4")} type="video/mp4" />
           </video>
@@ -105,7 +105,7 @@ const jsonLd = [
         </ul>
       </div>
       <figure class="club__photo">
-        <Image src={communityImg} alt="Decenas de socios de la familia FitClub celebrando juntos después de una clase" widths={[480, 800]} sizes="(min-width: 900px) 40rem, 100vw" class="club__img" />
+        <div class="neon"><Image src={communityImg} alt="Decenas de socios de la familia FitClub celebrando juntos después de una clase" widths={[480, 800]} sizes="(min-width: 900px) 40rem, 100vw" class="club__img" /></div>
         <figcaption>Así acaban las clases en los otros clubes FitClub.</figcaption>
       </figure>
     </div>
@@ -122,8 +122,8 @@ const jsonLd = [
           ))}
         </ul>
         <div class="train__photos">
-          <Image src={coachImg} alt="Un coach de FitClub enseña un salto al cajón mientras dos socios observan" widths={[360, 600]} sizes="(min-width: 900px) 18rem, 45vw" class="train__img train__img--a" />
-          <Image src={ropeImg} alt="Dos socios tiran de una cuerda mientras el grupo los anima" widths={[360, 600]} sizes="(min-width: 900px) 18rem, 45vw" class="train__img train__img--b" />
+          <div class="neon"><Image src={coachImg} alt="Un coach de FitClub enseña un salto al cajón mientras dos socios observan" widths={[360, 600]} sizes="(min-width: 900px) 18rem, 45vw" class="train__img" /></div>
+          <div class="neon train__img--b"><Image src={ropeImg} alt="Dos socios tiran de una cuerda mientras el grupo los anima" widths={[360, 600]} sizes="(min-width: 900px) 18rem, 45vw" class="train__img" /></div>
         </div>
       </div>
     </div>
@@ -176,7 +176,7 @@ const jsonLd = [
 
   <section class="section bg-surface family" aria-labelledby="family-title">
     <div class="container-page family__grid">
-      <Image src={membersImg} alt="Cuatro socias de la familia FitClub sonriendo después de entrenar" widths={[360, 600]} sizes="(min-width: 900px) 22rem, 80vw" class="family__img" />
+      <div class="neon family__frame"><Image src={membersImg} alt="Cuatro socias de la familia FitClub sonriendo después de entrenar" widths={[360, 600]} sizes="(min-width: 900px) 22rem, 80vw" class="family__img" /></div>
       <div>
         <h2 id="family-title">Parte de la <span class="text-brand">familia FitClub.</span></h2>
         <p class="family__lead">El mismo método y el mismo ambiente que ya funcionan en otros clubes de la familia. Ahora, en Tenerife.</p>
@@ -228,9 +228,8 @@ const jsonLd = [
   @media (max-width: 520px) { .hero__actions > :global(a) { flex: 1 1 100%; padding-inline: 1rem; font-size: var(--step-0); } }
   .hero__note { margin-top: 1rem; font-size: var(--step--1); color: var(--color-text-muted); }
   .hero__visual { position: relative; justify-self: center; width: min(100%, 26rem); }
-  .hero__frame { position: relative; border-radius: var(--radius-lg); transform: skewY(-3deg); box-shadow: var(--shadow-lg), 0 0 80px -20px oklch(0.66 0.2 40 / .45); overflow: hidden; }
-  .hero__img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--color-surface-2); }
-  .hero__frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px oklch(1 0 0 / .08); pointer-events: none; }
+  .hero__frame { position: relative; border-radius: var(--radius-lg); transform: skewY(-3deg); box-shadow: var(--shadow-lg); }
+  .hero__img { display: block; border-radius: inherit; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--color-surface-2); }
 
   /* CUENTA ATRÁS (se oculta sola al pasar la fecha; sin JS no aparece) */
   .count { margin-top: 2rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
@@ -310,7 +309,8 @@ const jsonLd = [
   .club__facts { margin-top: 2rem; display: grid; gap: 1.5rem; }
   .club__facts h3 { font-size: var(--step-1); }
   .club__facts p { margin-top: .35rem; color: var(--color-text-muted); max-width: 44ch; }
-  .club__img { width: 100%; aspect-ratio: 800 / 330; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+  .club__img { display: block; width: 100%; aspect-ratio: 800 / 330; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+  .club__photo figcaption { margin-top: 1.25rem; }
   .club__photo figcaption { margin-top: .75rem; font-size: var(--step--1); color: var(--color-text-muted); }
 
   /* ENTRENOS */
@@ -322,7 +322,8 @@ const jsonLd = [
   .train__list li { padding: 1.4rem 1.5rem; background: var(--color-bg); }
   .train__list p { margin-top: .35rem; color: var(--color-text-muted); }
   .train__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .train__img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-lg); }
+  .train__photos { gap: 1.75rem; align-items: start; }
+  .train__img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-lg); }
   .train__img--b { margin-top: 3rem; }
 
   /* PRIMER DÍA */
@@ -368,7 +369,8 @@ const jsonLd = [
   .family__grid { display: grid; gap: 2.5rem; align-items: center; }
   .family__grid > * { min-width: 0; }
   @media (min-width: 900px) { .family__grid { grid-template-columns: 0.6fr 1.4fr; gap: 5rem; } }
-  .family__img { width: min(100%, 22rem); aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; border-radius: var(--radius-lg); transform: skewY(-3deg); }
+  .family__frame { width: min(100% - 1.5rem, 22rem); margin-inline: .75rem; transform: skewY(-3deg); }
+  .family__img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; border-radius: var(--radius-lg); }
   .family__lead { margin-top: 1rem; max-width: 46ch; font-size: var(--step-1); color: var(--color-text-muted); }
   .family__list { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: var(--step-2); color: var(--color-text-muted); }
   .family__new { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .1em; }
@@ -418,7 +420,8 @@ const jsonLd = [
     "#preguntas details", ".where__addr", ".where__actions", ".where__hours",
   ];
   for (const sel of groups) document.querySelectorAll<HTMLElement>(sel).forEach((el) => el.classList.add("reveal"));
-  document.querySelectorAll<HTMLElement>(".club__photo, .train__img, .family__img").forEach((el) => el.classList.add("reveal", "reveal--tilt"));
+  // Los marcos de neón "se encienden" (parpadeo) al entrar; el del hero, al cargar.
+  document.querySelectorAll<HTMLElement>("main section:not(.hero) .neon").forEach((el) => el.classList.add("reveal", "reveal--tilt"));
   const els = [...document.querySelectorAll<HTMLElement>(".reveal")];
   els.forEach((el) => {
     const sibs = [...(el.parentElement?.children ?? [])].filter((c) => c.classList.contains("reveal"));
