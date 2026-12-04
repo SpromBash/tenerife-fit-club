@@ -1,7 +1,7 @@
 // Contenido de la portada. ⚠️ Lo marcado EJEMPLO se sustituye con el briefing real.
 
 /** Fecha de apertura. EJEMPLO: el club abre "este mes" (diciembre de 2026). */
-export const opening = { label: "Diciembre de 2026", iso: "2026-12" }; // EJEMPLO
+export const opening = { label: "19 de diciembre", iso: "2026-12-19T09:00:00+00:00" }; // EJEMPLO: fecha y hora de Canarias
 
 /** Miedos de quien nunca ha ido a un gimnasio, con la respuesta del club. */
 export const fears = [

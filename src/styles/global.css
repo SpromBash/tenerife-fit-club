@@ -116,3 +116,6 @@
   .btn-brand { background: var(--gradient-brand); color: var(--color-on-accent); text-transform: uppercase; letter-spacing: .04em; font-weight: 800; }
   .btn-brand:hover { filter: brightness(1.08) saturate(1.05); }
 }
+
+/* Mapa de Google en oscuro, a juego con la web (styles/fitclub.md: tema único oscuro). */
+.map-frame iframe { filter: invert(0.9) hue-rotate(180deg) saturate(0.7) contrast(0.95); }

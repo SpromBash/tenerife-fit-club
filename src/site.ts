@@ -26,7 +26,7 @@ export const site: SiteConfig = {
   ],
   social: [{ label: "Instagram", url: "https://www.instagram.com/miami.fitclub/" }], // EJEMPLO: cambiar por el de Tenerife
   priceRange: "€",
-  thirdParty: { analytics: "none", map: "osm-click" },
+  thirdParty: { analytics: "none", map: "google" },
   nav: [
     { label: "Para quién", href: "#para-quien" },
     { label: "El club", href: "#club" },

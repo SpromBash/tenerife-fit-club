@@ -8,9 +8,8 @@ import OpeningHours from "../components/OpeningHours.astro";
 import StickyCta from "../components/StickyCta.astro";
 import { localBusiness } from "../lib/schema";
 import { site } from "../site";
-import { whatsappLink, telLink, formatAddress, absolute } from "../lib/helpers";
+import { whatsappLink, telLink, formatAddress, absolute, url } from "../lib/helpers";
 import { opening, fears, clubFacts, sessions, sessionLength, firstDay, bring, schedule, prices, family, faq } from "../data/content";
-import heroImg from "../assets/grupo-led.jpg";
 import communityImg from "../assets/comunidad.jpg";
 import coachImg from "../assets/coach-cajon.jpg";
 import ropeImg from "../assets/cuerda.jpg";
@@ -18,6 +17,7 @@ import membersImg from "../assets/socias.jpg";
 
 const wa = whatsappLink()!;
 const waTrial = whatsappLink("Hola, quiero probar una clase gratis en Tenerife Fit Club. ¿Cuándo puedo ir?")!;
+const manifesto = "Aquí nadie entrena solo. Nadie te mira raro. Se viene a moverse, a reírse y a quedarse un rato más.";
 const ribbon = ["Todos los niveles", "Todas las edades", "Aquí nadie entrena solo", "Siempre con coach", "Ven como estés"];
 
 const jsonLd = [
@@ -33,7 +33,7 @@ const jsonLd = [
   <section class="hero">
     <div class="container-page hero__grid">
       <div class="hero__copy">
-        <p class="hero__open"><span class="hero__dot" aria-hidden="true"></span>Abrimos en La Cuesta · {opening.label}</p>
+        <p class="hero__open"><span class="hero__dot" aria-hidden="true"></span>Abrimos en La Cuesta el {opening.label}</p>
         <h1>Aquí la única cuesta es <span class="text-brand">la de la calle.</span></h1>
         <p class="hero__lead">Un club de entreno en grupo con coach para todas las edades y niveles. También, y sobre todo, si nunca has pisado un gimnasio o te da vergüenza ir a uno.</p>
         <div class="hero__actions">
@@ -41,10 +41,22 @@ const jsonLd = [
           <Button href="#horario" variant="secondary" size="lg">Horario y precios</Button>
         </div>
         <p class="hero__note">Primera clase gratis · Sin permanencia</p>
+        <div class="count" data-count={opening.iso} hidden>
+          <p class="count__label">Faltan</p>
+          <ol class="count__units">
+            {[["d", "días"], ["h", "horas"], ["m", "min"], ["s", "seg"]].map(([k, l]) => (
+              <li><span class="count__num" data-unit={k}>00</span><span class="count__unit">{l}</span></li>
+            ))}
+          </ol>
+        </div>
       </div>
       <div class="hero__visual">
-        <Image src={heroImg} alt="Un grupo de socias de la familia FitClub posando tras entrenar bajo las luces LED del techo" widths={[400, 600]} sizes="(min-width: 900px) 30rem, 90vw" loading="eager" fetchpriority="high" class="hero__img" />
-        <p class="hero__tag">Foto de otro club de la familia FitClub · el de La Cuesta, en obras</p>
+        <div class="hero__frame">
+          <video class="hero__img" muted loop playsinline preload="metadata" poster={url("/video/hero-poster.webp")} aria-label="Clase en grupo bajo las luces LED en otro club de la familia FitClub" data-hero-video>
+            <source src={url("/video/hero-led.mp4")} type="video/mp4" />
+          </video>
+        </div>
+        <p class="hero__tag">Vídeo de otro club de la familia FitClub · el de La Cuesta, en obras</p>
       </div>
     </div>
   </section>
@@ -72,6 +84,12 @@ const jsonLd = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Manifiesto del club">
+    <div class="container-page">
+      <p class="manifesto__text"><span>{manifesto}</span></p>
     </div>
   </section>
 
@@ -201,6 +219,7 @@ const jsonLd = [
   .hero__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   .hero__grid > * { min-width: 0; }
   @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.35fr 0.65fr; } }
+  .hero__copy > :nth-child(2) { --d: 1; } .hero__copy > :nth-child(3) { --d: 2; } .hero__copy > :nth-child(n+4) { --d: 3; }
   .hero__open { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .9rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); font-size: var(--step--1); font-weight: 700; }
   .hero__dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--gradient-brand); }
   .hero h1 { margin-top: 1.5rem; max-width: 13ch; }
@@ -209,7 +228,51 @@ const jsonLd = [
   @media (max-width: 520px) { .hero__actions > :global(a) { flex: 1 1 100%; padding-inline: 1rem; font-size: var(--step-0); } }
   .hero__note { margin-top: 1rem; font-size: var(--step--1); color: var(--color-text-muted); }
   .hero__visual { position: relative; justify-self: center; width: min(100%, 26rem); }
-  .hero__img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 60% 30%; border-radius: var(--radius-lg); transform: skewY(-3deg); box-shadow: var(--shadow-lg); }
+  .hero__frame { position: relative; border-radius: var(--radius-lg); transform: skewY(-3deg); box-shadow: var(--shadow-lg), 0 0 80px -20px oklch(0.66 0.2 40 / .45); overflow: hidden; }
+  .hero__img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--color-surface-2); }
+  .hero__frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px oklch(1 0 0 / .08); pointer-events: none; }
+
+  /* CUENTA ATRÁS (se oculta sola al pasar la fecha; sin JS no aparece) */
+  .count { margin-top: 2rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+  .count__label { font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase; color: var(--color-text-muted); }
+  .count__units { display: flex; gap: .5rem; }
+  .count__units li { display: grid; justify-items: center; min-width: 4.2rem; padding: .6rem .5rem .5rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+  .count__num { font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: var(--step-3); line-height: 1; font-variant-numeric: tabular-nums; background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .count__unit { margin-top: .3rem; font-size: var(--step--1); color: var(--color-text-muted); }
+  @media (max-width: 400px) { .count__units li { min-width: 3.6rem; } .count__num { font-size: var(--step-2); } }
+
+  /* MANIFIESTO: el texto se va rellenando con el degradado de la marca al hacer scroll */
+  .manifesto { padding-block: clamp(4rem, 12vw, 9rem); }
+  .manifesto__text { font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(2rem, 5.6vw, 4.6rem); line-height: 1.05; letter-spacing: -0.03em; max-width: 22ch; }
+  .manifesto__text span { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; padding-right: .06em; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .manifesto__text span {
+        background: var(--gradient-brand) 0 0 / 0% 100% no-repeat, linear-gradient(oklch(0.35 0.006 60), oklch(0.35 0.006 60));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-box-decoration-break: slice; box-decoration-break: slice;
+        animation-name: manifesto-fill; animation-duration: 1ms; animation-timing-function: linear; animation-fill-mode: both;
+      }
+      .manifesto .manifesto__text span { animation-timeline: --manifesto; animation-range: entry 60% cover 62%; }
+      .manifesto { view-timeline: --manifesto block; }
+    }
+  }
+  @keyframes manifesto-fill { from { background-size: 0% 100%, 100% 100%; } to { background-size: 100% 100%, 100% 100%; } }
+
+  /* APARICIÓN AL HACER SCROLL (solo con JS y sin reduced-motion; visible por defecto) */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .reveal { transition: opacity .9s var(--ease-out), transform 1s var(--ease-out), filter .9s var(--ease-out); transition-delay: calc(min(var(--i, 0), 6) * 90ms); }
+    html.js .reveal:not(.is-in) { opacity: 0; transform: translateY(40px); filter: blur(6px); }
+    html.js .reveal--tilt:not(.is-in) { transform: translateY(60px) rotate(-2deg) scale(.96); }
+    /* Entrada del hero al cargar */
+    .hero__copy > *, .hero__visual { animation: hero-in 1s var(--ease-out) both; animation-delay: calc(var(--d, 0) * 90ms); }
+    .hero__visual { --d: 3; }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } }
+    /* Brillo LED que recorre el botón principal cada pocos segundos */
+    .hero__actions > :global(a.btn-brand) { position: relative; overflow: hidden; }
+    .hero__actions > :global(a.btn-brand)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / .45) 50%, transparent 65%); transform: translateX(-120%); animation: shine 4.5s var(--ease-in-out) 1.5s infinite; }
+    @keyframes shine { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  }
   .hero__tag { margin-top: 1.25rem; font-size: var(--step--1); color: var(--color-text-muted); text-align: right; }
 
   /* CINTA */
@@ -323,3 +386,53 @@ const jsonLd = [
   @media (max-width: 520px) { .where__actions > :global(a) { flex: 1 1 100%; padding-inline: 1rem; font-size: var(--step-0); } }
   .where__hours { margin-top: 2.5rem; max-width: 26rem; }
 </style>
+
+<script>
+  // Vídeo del hero: solo se reproduce si el visitante no pidió menos movimiento; si no, queda el póster.
+  const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+  if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+
+  // Cuenta atrás hasta la apertura (desaparece sola cuando llega la fecha).
+  const box = document.querySelector<HTMLElement>("[data-count]");
+  if (box) {
+    const end = new Date(box.dataset.count!).getTime();
+    const units = Object.fromEntries([...box.querySelectorAll<HTMLElement>("[data-unit]")].map((el) => [el.dataset.unit, el]));
+    const tick = () => {
+      const left = end - Date.now();
+      if (left <= 0) { box.hidden = true; clearInterval(timer); return; }
+      const sec = Math.floor(left / 1000);
+      const vals = { d: Math.floor(sec / 86400), h: Math.floor(sec / 3600) % 24, m: Math.floor(sec / 60) % 60, s: sec % 60 };
+      for (const [k, n] of Object.entries(vals)) units[k].textContent = String(n).padStart(2, "0");
+      box.hidden = false;
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+  }
+
+  // Aparición al hacer scroll, con cascada entre hermanos.
+  const groups = [
+    "main section:not(.hero) h2", ".fears__lead", ".fears__item",
+    ".club__lead", ".club__facts > li", ".train__lead", ".train__list > li",
+    ".first__lead", ".first__step", ".first__bring",
+    ".sched__table", ".prices > li", ".family__lead", ".family__list",
+    "#preguntas details", ".where__addr", ".where__actions", ".where__hours",
+  ];
+  for (const sel of groups) document.querySelectorAll<HTMLElement>(sel).forEach((el) => el.classList.add("reveal"));
+  document.querySelectorAll<HTMLElement>(".club__photo, .train__img, .family__img").forEach((el) => el.classList.add("reveal", "reveal--tilt"));
+  const els = [...document.querySelectorAll<HTMLElement>(".reveal")];
+  els.forEach((el) => {
+    const sibs = [...(el.parentElement?.children ?? [])].filter((c) => c.classList.contains("reveal"));
+    el.style.setProperty("--i", String(sibs.indexOf(el)));
+  });
+  const show = (el: Element) => el.classList.add("is-in");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) continue;
+        show(e.target);
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => io.observe(el));
+  } else els.forEach(show);
+</script>
