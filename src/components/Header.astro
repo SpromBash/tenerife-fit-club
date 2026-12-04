@@ -12,7 +12,7 @@ import logo from "../assets/logo.jpg";
   <div class="container-page flex h-16 lg:h-24 items-center justify-between gap-4 transition-[height] duration-300" data-header-bar>
     <a href={url("/")} class="hdr__logo flex items-center gap-3 no-underline min-w-0">
       <!-- El logo es un círculo negro sobre fondo blanco: el recorte circular quita las esquinas. -->
-      <Image src={logo} alt={site.name} width={160} height={160} class="size-12 lg:size-[4.5rem] shrink-0 rounded-full transition-[width,height] duration-300" loading="eager" />
+      <span class="lneon size-12 lg:size-[4.5rem] transition-[width,height] duration-300"><Image src={logo} alt={site.name} width={160} height={160} loading="eager" /></span>
     </a>
 
     <nav aria-label="Principal" class="hidden lg:block">
@@ -63,8 +63,7 @@ import logo from "../assets/logo.jpg";
   .hdr__nav a:hover, .hdr__nav a[aria-current="true"] { color: var(--color-text); }
   .hdr__nav a:hover::after, .hdr__nav a[aria-current="true"]::after { transform: scaleX(1); }
   /* Logo con un halo cálido, como el neón de las fotos. */
-  .hdr__logo img { box-shadow: 0 0 0 2px oklch(0.66 0.2 40 / .0); transition: box-shadow var(--duration-base), width .3s, height .3s; }
-  .hdr__logo:hover img { box-shadow: 0 0 0 2px oklch(0.66 0.2 40), 0 0 18px oklch(0.66 0.2 40 / .7); }
+  .hdr__logo:hover :global(.lneon::after) { box-shadow: -5px 0 16px -1px oklch(0.85 0.175 88 / .8), 5px 0 16px -1px oklch(0.59 0.23 28 / .85), 0 0 28px 0 oklch(0.66 0.2 40 / .7); }
   /* Botón de la cabecera (escritorio): aparece cuando el de la portada ya no se ve. */
   :global(html.js:not(.cta-on) .hdr__cta) { opacity: 0; visibility: hidden; transform: translateY(-4px); }
   :global(.hdr__cta) { transition: opacity var(--duration-base), transform var(--duration-base), visibility var(--duration-base); }
@@ -97,7 +96,7 @@ import logo from "../assets/logo.jpg";
   /* Al bajar, la cabecera se compacta para dejar sitio al contenido. */
   @media (min-width: 1024px) {
     :global(header.is-scrolled) [data-header-bar] { height: 4.5rem; }
-    :global(header.is-scrolled) .hdr__logo img { width: 3.5rem; height: 3.5rem; }
+    :global(header.is-scrolled) .hdr__logo :global(.lneon) { width: 3.5rem; height: 3.5rem; }
   }
 </style>
 <script>

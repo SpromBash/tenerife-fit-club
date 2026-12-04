@@ -142,6 +142,19 @@
     .hero__frame.neon::before, .hero__frame.neon::after { animation-delay: .6s, 2s; }
     html.js .neon.reveal:not(.is-in)::before, html.js .neon.reveal:not(.is-in)::after { animation: none; opacity: 0; }
   }
+  /* Logo con aro de neón: se recorta el aro blanco de la imagen y en su lugar va el tubo con el degradado. */
+  .lneon { position: relative; display: inline-block; flex: none; border-radius: 50%; }
+  .lneon > img { display: block; width: 100%; height: 100%; border-radius: 50%; clip-path: circle(44.6%); transform: scale(1.12); }
+  .lneon::before, .lneon::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none; }
+  .lneon::before {
+    padding: 2.5px; background: var(--gradient-brand);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .lneon::after { box-shadow: -4px 0 12px -2px oklch(0.85 0.175 88 / .6), 4px 0 12px -2px oklch(0.59 0.23 28 / .65), 0 0 18px -2px oklch(0.66 0.2 40 / .5); transition: box-shadow var(--duration-base); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lneon::before, .lneon::after { animation: neon-on 1.4s linear .2s both, neon-hum 5s 1.6s ease-in-out infinite; }
+  }
   @keyframes neon-on { 0% { opacity: 0; } 6% { opacity: .9; } 9% { opacity: .1; } 16% { opacity: 1; } 19% { opacity: .25; } 24% { opacity: .9; } 26% { opacity: .5; } 34%, 100% { opacity: 1; } }
   @keyframes neon-hum { 0%, 100% { opacity: 1; } 47% { opacity: .88; } 50% { opacity: .7; } 53% { opacity: .92; } }
 }
