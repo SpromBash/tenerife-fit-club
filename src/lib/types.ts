@@ -33,6 +33,8 @@ export interface SiteConfig {
     country: string;            // "ES"
   };
   geo?: { lat: number; lng: number };
+  /** Segundo teléfono (solo se muestra en el pie). */
+  phone2?: string;
   phone?: string;               // "+34 600 000 000"
   whatsapp?: string;            // solo dígitos con prefijo: "34600000000"
   whatsappText?: string;        // mensaje que aparece ya escrito

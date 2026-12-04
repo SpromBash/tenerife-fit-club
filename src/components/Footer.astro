@@ -9,6 +9,7 @@ const year = new Date().getFullYear();
       <p class="font-display text-step-1">{site.name}</p>
       <p class="mt-2 text-text-muted">{formatAddress()}</p>
       {site.phone && <p class="mt-1"><a href={telLink()}>{site.phone}</a></p>}
+      {site.phone2 && <p class="mt-1"><a href={telLink(site.phone2)}>{site.phone2}</a></p>}
       {site.email && <p class="mt-1"><a href={`mailto:${site.email}`}>{site.email}</a></p>}
     </div>
     <slot />

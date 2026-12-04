@@ -9,7 +9,7 @@ import StickyCta from "../components/StickyCta.astro";
 import { localBusiness } from "../lib/schema";
 import { site } from "../site";
 import { whatsappLink, telLink, formatAddress, absolute, url } from "../lib/helpers";
-import { opening, fears, clubFacts, sessions, sessionLength, firstDay, bring, schedule, prices, family, faq } from "../data/content";
+import { opening, fears, clubFacts, sessions, firstDay, bring, schedule, prices, family, faq } from "../data/content";
 import communityImg from "../assets/comunidad.jpg";
 import coachImg from "../assets/coach-cajon.jpg";
 import ropeImg from "../assets/cuerda.jpg";
@@ -18,7 +18,7 @@ import membersImg from "../assets/socias.jpg";
 const wa = whatsappLink()!;
 const waTrial = whatsappLink("Hola, quiero probar una clase gratis en Tenerife Fit Club. ¿Cuándo puedo ir?")!;
 const manifesto = "Aquí nadie entrena solo. Nadie te mira raro. Se viene a moverse, a reírse y a quedarse un rato más.";
-const ribbon = ["Todos los niveles", "Todas las edades", "Aquí nadie entrena solo", "Siempre con coach", "Ven como estés"];
+const ribbon = ["Entrenamiento", "Suplementación", "Bienestar", "Comunidad", "Té y batido", "Primera clase gratis"];
 
 const jsonLd = [
   localBusiness({ priceRange: site.priceRange, amenityFeature: clubFacts.map((f) => ({ "@type": "LocationFeatureSpecification", name: f.title, value: true })) }),
@@ -28,19 +28,19 @@ const jsonLd = [
   },
 ];
 ---
-<Base jsonLd={jsonLd} title="Entreno en grupo en La Cuesta, La Laguna">
+<Base jsonLd={jsonLd} title="Comunidad activa y saludable en La Cuesta, La Laguna">
   <!-- HERO: quien llega desde el QR del folleto ve qué es, dónde, cuándo abre y el botón, sin hacer scroll. -->
   <section class="hero">
     <div class="container-page hero__grid">
       <div class="hero__copy">
         <p class="hero__open"><span class="hero__dot" aria-hidden="true"></span>Abrimos en La Cuesta el {opening.label}</p>
         <h1>Aquí la única cuesta es <span class="text-brand">la de la calle.</span></h1>
-        <p class="hero__lead">Un club de entreno en grupo con coach para todas las edades y niveles. También, y sobre todo, si nunca has pisado un gimnasio o te da vergüenza ir a uno.</p>
+        <p class="hero__lead">Comunidad deportiva y de bienestar en Tenerife. Ejercicio, nutrición y bienestar en un mismo espacio, siempre acompañado y motivado por el equipo.</p>
         <div class="hero__actions">
           <Button href={wa} external size="lg">Inscribirme por WhatsApp</Button>
           <Button href="#horario" variant="secondary" size="lg">Horario y precios</Button>
         </div>
-        <p class="hero__note">Primera clase gratis · Sin permanencia</p>
+        <p class="hero__note">Primera clase gratis</p>
         <div class="count" data-count={opening.iso} hidden>
           <p class="count__label">Faltan</p>
           <ol class="count__units">
@@ -100,7 +100,7 @@ const jsonLd = [
     <div class="container-page club">
       <div class="club__text">
         <h2 id="club-title">No es un gimnasio. <span class="text-brand">Es un club.</span></h2>
-        <p class="club__lead">Nada de máquinas en fila ni de entrenar con cascos mirando al suelo. Aquí el coach dirige, el grupo empuja y después nos quedamos un rato.</p>
+        <p class="club__lead">Para quien quiere empezar a entrenar, mejorar su condición física, perder peso o sentirse mejor. Aquí mejoras tu condición física, adquieres hábitos saludables y vas a por tus objetivos, siempre acompañado por el equipo.</p>
         <ul class="club__facts">
           {clubFacts.map((f) => (
             <li><h3>{f.title}</h3><p>{f.text}</p></li>
@@ -117,7 +117,7 @@ const jsonLd = [
   <section id="entrenos" class="section" aria-labelledby="train-title">
     <div class="container-page train">
       <h2 id="train-title">Cómo se <span class="text-brand">entrena.</span></h2>
-      <p class="train__lead">Clases en grupo de {sessionLength}, dirigidas por un coach y con música. Cada ejercicio tiene su versión para empezar: entrenas al lado de gente que lleva meses, cada uno a su ritmo.</p>
+      <p class="train__lead">Ejercicio, nutrición y bienestar en un mismo espacio. Cuatro pilares, y en todos te acompaña el equipo.</p>
       <div class="train__grid">
         <ul class="train__list">
           {sessions.map((s) => (
@@ -135,7 +135,7 @@ const jsonLd = [
   <section id="primer-dia" class="section bg-surface" aria-labelledby="first-title">
     <div class="container-page">
       <h2 id="first-title">Así es tu <span class="text-brand">primer día.</span></h2>
-      <p class="first__lead">Sin tour de ventas ni papeles. Vienes, entrenas y conoces a la gente.</p>
+      <p class="first__lead">Vienes, entrenas y conoces a la gente.</p>
       <ol class="first">
         {firstDay.map((s, i) => (
           <li class="first__step">
@@ -154,7 +154,7 @@ const jsonLd = [
       <div>
         <h2 id="sched-title">Horario y <span class="text-brand">precios.</span></h2>
         <table class="sched__table">
-          <caption class="sr-only">Horario de clases</caption>
+          <caption class="sr-only">Horario del club</caption>
           <thead><tr><th scope="col">Día</th><th scope="col">Horas</th><th scope="col">Clase</th></tr></thead>
           <tbody>
             {schedule.map((r) => (
@@ -162,7 +162,6 @@ const jsonLd = [
             ))}
           </tbody>
         </table>
-        <p class="sched__note">Llega 10 minutos antes a tu primera clase.</p>
       </div>
       <ul class="prices">
         {prices.map((p, i) => (
@@ -201,7 +200,8 @@ const jsonLd = [
   <section id="donde" class="section bg-surface" aria-labelledby="where-title">
     <div class="container-page where">
       <div id="inscribirme">
-        <h2 id="where-title">Te esperamos en <span class="text-brand">La Cuesta.</span></h2>
+        <h2 id="where-title">Tu cambio comienza <span class="text-brand">aquí.</span></h2>
+        <p class="where__addr">¡Forma parte de nuestra comunidad!</p>
         <p class="where__addr">{formatAddress()}</p>
         <div class="where__actions">
           <Button href={wa} external size="lg">Inscribirme por WhatsApp</Button>

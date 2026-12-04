@@ -1,5 +1,4 @@
-// Datos de Tenerife Fit Club. ⚠️ Casi todo es de EJEMPLO hasta que llegue el briefing real:
-// buscar "EJEMPLO" en src/ para ver lo que falta sustituir.
+// Datos de Tenerife Fit Club. Datos reales del cliente (dic 2026); lo que falta va marcado [DATO PENDIENTE].
 import type { SiteConfig } from "./lib/types";
 
 export const site: SiteConfig = {
@@ -7,24 +6,24 @@ export const site: SiteConfig = {
   lang: "es",
   url: "https://sprombash.github.io", // GitHub Pages (demo); cambiar si se compra dominio
   name: "Tenerife Fit Club",
-  tagline: "Entreno en grupo con coach en La Cuesta",
-  description: "Club de entreno en grupo con coach en La Cuesta (La Laguna). Para todas las edades y niveles, también si nunca has pisado un gimnasio. Inscríbete por WhatsApp.",
+  tagline: "Comunidad activa y saludable",
+  description: "Comunidad deportiva y de bienestar en La Cuesta (La Laguna): ejercicio, nutrición y bienestar en un mismo espacio, siempre acompañado por el equipo. Primera clase gratis.",
   schemaType: "ExerciseGym",
   themeToggle: false,
   defaultTheme: "dark",
   legal: { holder: "[POR COMPLETAR: titular o sociedad]", nif: "[POR COMPLETAR: NIF/CIF]" },
-  address: { street: "Calle de ejemplo, 1", postalCode: "38320", locality: "La Cuesta, San Cristóbal de La Laguna", region: "Santa Cruz de Tenerife", country: "ES" }, // EJEMPLO
-  geo: { lat: 28.4627, lng: -16.2823 }, // EJEMPLO: centro aproximado de La Cuesta
-  phone: "+34 600 000 000", // EJEMPLO
-  whatsapp: "34600000000", // EJEMPLO
+  address: { street: "C. Campo y Tamayo, 5", postalCode: "38320", locality: "La Laguna", region: "Santa Cruz de Tenerife", country: "ES" },
+  // geo: [DATO PENDIENTE] coordenadas exactas; el mapa busca la dirección por texto.
+  phone: "624 977 868",
+  phone2: "674 333 567",
+  whatsapp: "34624977868", // [DATO PENDIENTE] confirmar que este número tiene WhatsApp
   whatsappText: "Hola, quiero inscribirme en Tenerife Fit Club. ¿Qué tengo que hacer?",
   email: undefined,
-  hours: [ // EJEMPLO: horario de apertura del club
-    { days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "07:00", closes: "10:30" },
-    { days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "17:00", closes: "21:30" },
-    { days: ["Sa"], opens: "09:00", closes: "12:00" },
+  hours: [ // Lunes a sábado; domingo cerrado
+    { days: ["Mo", "Tu", "We", "Th", "Fr", "Sa"], opens: "09:00", closes: "12:00" },
+    { days: ["Mo", "Tu", "We", "Th", "Fr", "Sa"], opens: "18:00", closes: "21:00" },
   ],
-  social: [{ label: "Instagram", url: "https://www.instagram.com/miami.fitclub/" }], // EJEMPLO: cambiar por el de Tenerife
+  social: [], // [DATO PENDIENTE] aún no hay redes. Formato: { label: "Instagram", url: "https://www.instagram.com/..." }
   priceRange: "€",
   thirdParty: { analytics: "none", map: "google" },
   nav: [
