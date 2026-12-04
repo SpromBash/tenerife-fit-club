@@ -16,7 +16,7 @@ export const site: SiteConfig = {
   // geo: [DATO PENDIENTE] coordenadas exactas; el mapa busca la dirección por texto.
   phone: "624 977 868",
   phone2: "674 333 567",
-  whatsapp: "34624977868", // [DATO PENDIENTE] confirmar que este número tiene WhatsApp
+  whatsapp: "34624977868", // confirmado por el cliente
   whatsappText: "Hola, quiero inscribirme en Tenerife Fit Club. ¿Qué tengo que hacer?",
   email: undefined,
   hours: [ // Lunes a sábado; domingo cerrado
