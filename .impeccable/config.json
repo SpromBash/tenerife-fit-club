@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/pages/index.astro"
+        ],
+        "createdAt": "2026-12-04T11:27:14.596Z",
+        "reason": "Marca FitClub: logo y miamifit.club usan texto con degradado amarillo-rojo en la última palabra del H1 (styles/fitclub.md, ANALISIS-ESTETICA.md)"
+      }
+    ]
+  }
+}

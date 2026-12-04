@@ -1,0 +1,50 @@
+/* GENERADO por scripts/build-tokens.mjs desde styles/fitclub.md. No editar: cambia el .md y regenera. */
+
+:root, [data-theme="dark"] {
+  --color-bg:          oklch(0.155 0.003 60);   /* negro cálido (#0B0B0C) */
+  --color-surface:     oklch(0.19 0.004 60);
+  --color-surface-2:   oklch(0.235 0.005 60);
+  --color-border:      oklch(0.32 0.006 60);
+  --color-text:        oklch(0.96 0.008 80);    /* crema (#F4F1EC) */
+  --color-text-muted:  oklch(0.76 0.010 80);
+  --color-accent:      oklch(0.66 0.200 40);    /* naranja del degradado (#EA540E) */
+  --color-accent-text: oklch(0.80 0.160 70);    /* amarillo-naranja legible sobre negro */
+  --color-on-accent:   oklch(0.16 0.010 50);
+  --color-focus:       oklch(0.84 0.170 85);
+  --color-success:     oklch(0.78 0.140 150);
+  --color-warning:     oklch(0.84 0.170 85);
+  --color-danger:      oklch(0.66 0.210 28);
+  --gradient-brand:    linear-gradient(100deg, oklch(0.85 0.175 88) 0%, oklch(0.66 0.200 40) 52%, oklch(0.59 0.230 28) 100%);
+}
+[data-theme="light"] {
+  --color-bg:          oklch(0.975 0.006 80);
+  --color-surface:     oklch(0.945 0.008 80);
+  --color-surface-2:   oklch(0.91 0.010 80);
+  --color-border:      oklch(0.84 0.010 80);
+  --color-text:        oklch(0.18 0.005 60);
+  --color-text-muted:  oklch(0.42 0.008 60);
+  --color-accent:      oklch(0.66 0.200 40);
+  --color-accent-text: oklch(0.52 0.180 38);
+  --color-on-accent:   oklch(0.16 0.010 50);
+  --color-focus:       oklch(0.52 0.180 38);
+  --color-success:     oklch(0.48 0.120 150);
+  --color-warning:     oklch(0.55 0.140 70);
+  --color-danger:      oklch(0.52 0.200 28);
+  --gradient-brand:    linear-gradient(100deg, oklch(0.85 0.175 88) 0%, oklch(0.66 0.200 40) 52%, oklch(0.59 0.230 28) 100%);
+}
+:root {
+  --font-display: "Montserrat Variable", system-ui, sans-serif;
+  --font-body:    "Manrope Variable", system-ui, sans-serif;
+  --font-mono:    ui-monospace, monospace;
+  --text-base: 1.0625rem;  --text-ratio: 1.28;
+  --leading-body: 1.6;     --tracking-display: -0.025em;  --weight-display: 900;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 22px; --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.4);
+  --shadow-md: 0 10px 30px oklch(0 0 0 / 0.45);
+  --shadow-lg: 0 24px 60px oklch(0 0 0 / 0.55);
+  --space-unit: 4px; --section-y: clamp(4.5rem, 9vw, 8rem);
+  --container: 75rem; --measure: 62ch;
+  --duration-fast: 140ms; --duration-base: 240ms;
+  --ease-out: cubic-bezier(.16,1,.3,1);        /* rápida y con decisión */
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+}

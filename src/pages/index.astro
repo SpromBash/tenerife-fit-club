@@ -1,0 +1,325 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Faq from "../components/Faq.astro";
+import MapEmbed from "../components/MapEmbed.astro";
+import OpeningHours from "../components/OpeningHours.astro";
+import StickyCta from "../components/StickyCta.astro";
+import { localBusiness } from "../lib/schema";
+import { site } from "../site";
+import { whatsappLink, telLink, formatAddress, absolute } from "../lib/helpers";
+import { opening, fears, clubFacts, sessions, sessionLength, firstDay, bring, schedule, prices, family, faq } from "../data/content";
+import heroImg from "../assets/grupo-led.jpg";
+import communityImg from "../assets/comunidad.jpg";
+import coachImg from "../assets/coach-cajon.jpg";
+import ropeImg from "../assets/cuerda.jpg";
+import membersImg from "../assets/socias.jpg";
+
+const wa = whatsappLink()!;
+const waTrial = whatsappLink("Hola, quiero probar una clase gratis en Tenerife Fit Club. ¿Cuándo puedo ir?")!;
+const ribbon = ["Todos los niveles", "Todas las edades", "Aquí nadie entrena solo", "Siempre con coach", "Ven como estés"];
+
+const jsonLd = [
+  localBusiness({ priceRange: site.priceRange, amenityFeature: clubFacts.map((f) => ({ "@type": "LocationFeatureSpecification", name: f.title, value: true })) }),
+  {
+    "@context": "https://schema.org", "@type": "FAQPage", "@id": absolute("/#faq"),
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base jsonLd={jsonLd} title="Entreno en grupo en La Cuesta, La Laguna">
+  <!-- HERO: quien llega desde el QR del folleto ve qué es, dónde, cuándo abre y el botón, sin hacer scroll. -->
+  <section class="hero">
+    <div class="container-page hero__grid">
+      <div class="hero__copy">
+        <p class="hero__open"><span class="hero__dot" aria-hidden="true"></span>Abrimos en La Cuesta · {opening.label}</p>
+        <h1>Aquí la única cuesta es <span class="text-brand">la de la calle.</span></h1>
+        <p class="hero__lead">Un club de entreno en grupo con coach para todas las edades y niveles. También, y sobre todo, si nunca has pisado un gimnasio o te da vergüenza ir a uno.</p>
+        <div class="hero__actions">
+          <Button href={wa} external size="lg">Inscribirme por WhatsApp</Button>
+          <Button href="#horario" variant="secondary" size="lg">Horario y precios</Button>
+        </div>
+        <p class="hero__note">Primera clase gratis · Sin permanencia</p>
+      </div>
+      <div class="hero__visual">
+        <Image src={heroImg} alt="Un grupo de socias de la familia FitClub posando tras entrenar bajo las luces LED del techo" widths={[400, 600]} sizes="(min-width: 900px) 30rem, 90vw" loading="eager" fetchpriority="high" class="hero__img" />
+        <p class="hero__tag">Foto de otro club de la familia FitClub · el de La Cuesta, en obras</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recurso propio: la cinta inclinada con el degradado del logo (la cuesta + la cursiva de la marca). -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon__track">
+      {[0, 1].map(() => (
+        <ul class="ribbon__list">{ribbon.map((t) => <li>{t}</li>)}</ul>
+      ))}
+    </div>
+  </div>
+
+  <section id="para-quien" class="section" aria-labelledby="fears-title">
+    <div class="container-page fears">
+      <div class="fears__head">
+        <h2 id="fears-title">¿Te suena <span class="text-brand">alguna?</span></h2>
+        <p class="fears__lead">Son las frases que más oímos de quien llega por primera vez. Ninguna es motivo para no venir.</p>
+      </div>
+      <ul class="fears__list">
+        {fears.map((f) => (
+          <li class="fears__item">
+            <p class="fears__q">«{f.q}»</p>
+            <p class="fears__a">{f.a}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="club" class="section bg-surface" aria-labelledby="club-title">
+    <div class="container-page club">
+      <div class="club__text">
+        <h2 id="club-title">No es un gimnasio. <span class="text-brand">Es un club.</span></h2>
+        <p class="club__lead">Nada de máquinas en fila ni de entrenar con cascos mirando al suelo. Aquí el coach dirige, el grupo empuja y después nos quedamos un rato.</p>
+        <ul class="club__facts">
+          {clubFacts.map((f) => (
+            <li><h3>{f.title}</h3><p>{f.text}</p></li>
+          ))}
+        </ul>
+      </div>
+      <figure class="club__photo">
+        <Image src={communityImg} alt="Decenas de socios de la familia FitClub celebrando juntos después de una clase" widths={[480, 800]} sizes="(min-width: 900px) 40rem, 100vw" class="club__img" />
+        <figcaption>Así acaban las clases en los otros clubes FitClub.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="entrenos" class="section" aria-labelledby="train-title">
+    <div class="container-page train">
+      <h2 id="train-title">Cómo se <span class="text-brand">entrena.</span></h2>
+      <p class="train__lead">Clases en grupo de {sessionLength}, dirigidas por un coach y con música. Cada ejercicio tiene su versión para empezar: entrenas al lado de gente que lleva meses, cada uno a su ritmo.</p>
+      <div class="train__grid">
+        <ul class="train__list">
+          {sessions.map((s) => (
+            <li><h3>{s.name}</h3><p>{s.text}</p></li>
+          ))}
+        </ul>
+        <div class="train__photos">
+          <Image src={coachImg} alt="Un coach de FitClub enseña un salto al cajón mientras dos socios observan" widths={[360, 600]} sizes="(min-width: 900px) 18rem, 45vw" class="train__img train__img--a" />
+          <Image src={ropeImg} alt="Dos socios tiran de una cuerda mientras el grupo los anima" widths={[360, 600]} sizes="(min-width: 900px) 18rem, 45vw" class="train__img train__img--b" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="primer-dia" class="section bg-surface" aria-labelledby="first-title">
+    <div class="container-page">
+      <h2 id="first-title">Así es tu <span class="text-brand">primer día.</span></h2>
+      <p class="first__lead">Sin tour de ventas ni papeles. Vienes, entrenas y conoces a la gente.</p>
+      <ol class="first">
+        {firstDay.map((s, i) => (
+          <li class="first__step">
+            <span class="first__num text-brand" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="first__bring"><strong>Qué traer:</strong> {bring}</p>
+    </div>
+  </section>
+
+  <section id="horario" class="section" aria-labelledby="sched-title">
+    <div class="container-page sched">
+      <div>
+        <h2 id="sched-title">Horario y <span class="text-brand">precios.</span></h2>
+        <table class="sched__table">
+          <caption class="sr-only">Horario de clases</caption>
+          <thead><tr><th scope="col">Día</th><th scope="col">Horas</th><th scope="col">Clase</th></tr></thead>
+          <tbody>
+            {schedule.map((r) => (
+              <tr><th scope="row">{r.day}</th><td class="sched__times">{r.times}</td><td>{r.type}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="sched__note">Llega 10 minutos antes a tu primera clase.</p>
+      </div>
+      <ul class="prices">
+        {prices.map((p, i) => (
+          <li class:list={["prices__item", { "prices__item--hl": i === 0 }]}>
+            <p class="prices__name">{p.name}</p>
+            <p class="prices__price">{p.price}</p>
+            <p class="prices__note">{p.note}</p>
+          </li>
+        ))}
+        <li class="prices__cta"><Button href={waTrial} external>Reservar mi clase gratis</Button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-surface family" aria-labelledby="family-title">
+    <div class="container-page family__grid">
+      <Image src={membersImg} alt="Cuatro socias de la familia FitClub sonriendo después de entrenar" widths={[360, 600]} sizes="(min-width: 900px) 22rem, 80vw" class="family__img" />
+      <div>
+        <h2 id="family-title">Parte de la <span class="text-brand">familia FitClub.</span></h2>
+        <p class="family__lead">El mismo método y el mismo ambiente que ya funcionan en otros clubes de la familia. Ahora, en Tenerife.</p>
+        <ul class="family__list">
+          {family.map((c) => <li>{c}</li>)}
+          <li class="family__new">Tenerife</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="section" aria-labelledby="faq-title">
+    <div class="container-page faq">
+      <h2 id="faq-title">Lo que nos <span class="text-brand">preguntáis.</span></h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section id="donde" class="section bg-surface" aria-labelledby="where-title">
+    <div class="container-page where">
+      <div id="inscribirme">
+        <h2 id="where-title">Te esperamos en <span class="text-brand">La Cuesta.</span></h2>
+        <p class="where__addr">{formatAddress()}</p>
+        <div class="where__actions">
+          <Button href={wa} external size="lg">Inscribirme por WhatsApp</Button>
+          <Button href={telLink()!} variant="secondary" size="lg">Llamar · {site.phone}</Button>
+        </div>
+        <div class="where__hours"><OpeningHours /></div>
+      </div>
+      <MapEmbed />
+    </div>
+  </section>
+
+  <StickyCta slot="after" primary={{ label: "Inscribirme", href: wa, external: true }} secondary={{ label: "Llamar", href: telLink()! }} />
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); overflow: clip; }
+  .hero__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .hero__grid > * { min-width: 0; }
+  @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.35fr 0.65fr; } }
+  .hero__open { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .9rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); font-size: var(--step--1); font-weight: 700; }
+  .hero__dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--gradient-brand); }
+  .hero h1 { margin-top: 1.5rem; max-width: 13ch; }
+  .hero__lead { margin-top: 1.5rem; max-width: 46ch; font-size: var(--step-1); color: var(--color-text-muted); }
+  .hero__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (max-width: 520px) { .hero__actions > :global(a) { flex: 1 1 100%; padding-inline: 1rem; font-size: var(--step-0); } }
+  .hero__note { margin-top: 1rem; font-size: var(--step--1); color: var(--color-text-muted); }
+  .hero__visual { position: relative; justify-self: center; width: min(100%, 26rem); }
+  .hero__img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 60% 30%; border-radius: var(--radius-lg); transform: skewY(-3deg); box-shadow: var(--shadow-lg); }
+  .hero__tag { margin-top: 1.25rem; font-size: var(--step--1); color: var(--color-text-muted); text-align: right; }
+
+  /* CINTA */
+  .ribbon { overflow: hidden; background: var(--gradient-brand); color: var(--color-on-accent); transform: skewY(-3deg); margin-block: 1rem; }
+  .ribbon__track { display: flex; width: max-content; }
+  .ribbon__list { display: flex; flex-shrink: 0; }
+  .ribbon__list li { padding: 1rem 1.5rem; font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: var(--step-1); white-space: nowrap; }
+  .ribbon__list li::after { content: "/"; margin-left: 3rem; opacity: .45; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ribbon__track { animation: ribbon 40s linear infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon__track { width: auto; flex-wrap: wrap; justify-content: center; }
+    .ribbon__list[aria-hidden], .ribbon__list + .ribbon__list { display: none; }
+    .ribbon__list { flex-shrink: 1; flex-wrap: wrap; justify-content: center; }
+    .ribbon__list li { padding: .5rem 1rem; font-size: var(--step-0); }
+  }
+  @keyframes ribbon { to { transform: translateX(-50%); } }
+
+  /* PARA QUIÉN */
+  .fears { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .fears { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; align-items: start; } .fears__head { position: sticky; top: 7rem; } }
+  .fears__lead { margin-top: 1rem; max-width: 34ch; font-size: var(--step-1); color: var(--color-text-muted); }
+  .fears__list { display: grid; }
+  .fears__item { padding-block: 1.6rem; border-top: 1px solid var(--color-border); }
+  .fears__item:last-child { border-bottom: 1px solid var(--color-border); }
+  .fears__q { font-family: var(--font-display); font-weight: 800; font-style: italic; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; }
+  .fears__a { margin-top: .6rem; max-width: 52ch; color: var(--color-text-muted); }
+
+  /* EL CLUB */
+  .club { display: grid; gap: 3rem; align-items: center; }
+  .club > * { min-width: 0; }
+  @media (min-width: 900px) { .club { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; } }
+  .club__lead { margin-top: 1rem; max-width: 44ch; font-size: var(--step-1); color: var(--color-text-muted); }
+  .club__facts { margin-top: 2rem; display: grid; gap: 1.5rem; }
+  .club__facts h3 { font-size: var(--step-1); }
+  .club__facts p { margin-top: .35rem; color: var(--color-text-muted); max-width: 44ch; }
+  .club__img { width: 100%; aspect-ratio: 800 / 330; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+  .club__photo figcaption { margin-top: .75rem; font-size: var(--step--1); color: var(--color-text-muted); }
+
+  /* ENTRENOS */
+  .train__lead { margin-top: 1rem; max-width: 56ch; font-size: var(--step-1); color: var(--color-text-muted); }
+  .train__grid { margin-top: 3rem; display: grid; gap: 3rem; }
+  .train__grid > * { min-width: 0; }
+  @media (min-width: 900px) { .train__grid { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
+  .train__list { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+  .train__list li { padding: 1.4rem 1.5rem; background: var(--color-bg); }
+  .train__list p { margin-top: .35rem; color: var(--color-text-muted); }
+  .train__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .train__img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-lg); }
+  .train__img--b { margin-top: 3rem; }
+
+  /* PRIMER DÍA */
+  .first__lead { margin-top: 1rem; font-size: var(--step-1); color: var(--color-text-muted); }
+  .first { margin-top: 2.5rem; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .first { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .first { grid-template-columns: repeat(4, 1fr); } }
+  .first__step { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); }
+  .first__num { display: block; font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: var(--step-4); line-height: 1; }
+  .first__step h3 { margin-top: 1rem; }
+  .first__step p { margin-top: .5rem; color: var(--color-text-muted); }
+  .first__bring { margin-top: 2rem; color: var(--color-text-muted); }
+  .first__bring strong { color: var(--color-text); }
+
+  /* HORARIO Y PRECIOS */
+  .sched { display: grid; gap: 3rem; }
+  .sched > * { min-width: 0; }
+  @media (min-width: 900px) { .sched { grid-template-columns: 1.25fr 0.75fr; gap: 4rem; align-items: end; } }
+  .sched__table { margin-top: 2rem; width: 100%; border-collapse: collapse; text-align: left; }
+  .sched__table thead th { padding-bottom: .6rem; font-size: var(--step--1); color: var(--color-text-muted); font-weight: 600; }
+  .sched__table tbody tr { border-top: 1px solid var(--color-border); }
+  .sched__table th[scope="row"], .sched__table td { padding: .85rem .75rem .85rem 0; vertical-align: top; }
+  .sched__table th[scope="row"] { font-weight: 700; }
+  .sched__times { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-accent-text); }
+  @media (max-width: 600px) {
+    .sched__table thead { display: none; }
+    .sched__table tbody tr { display: grid; grid-template-columns: 1fr auto; padding-block: .75rem; }
+    .sched__table th[scope="row"], .sched__table td { padding: 0; }
+    .sched__table td:last-child { grid-column: 1 / -1; color: var(--color-text-muted); font-size: var(--step--1); }
+  }
+  .sched__note { margin-top: 1rem; font-size: var(--step--1); color: var(--color-text-muted); }
+  .prices { display: grid; gap: .75rem; }
+  .prices__item { padding: 1.25rem 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: baseline; }
+  .prices__item--hl { border-color: var(--color-accent); }
+  .prices__name { font-weight: 700; }
+  .prices__price { font-family: var(--font-display); font-weight: 900; font-style: italic; font-size: var(--step-2); }
+  .prices__item--hl .prices__price { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .1em; }
+  .prices__note { grid-column: 1 / -1; margin-top: .25rem; font-size: var(--step--1); color: var(--color-text-muted); }
+  .prices__cta { margin-top: .5rem; }
+  .prices__cta > :global(a) { width: 100%; }
+
+  /* FAMILIA */
+  .family__grid { display: grid; gap: 2.5rem; align-items: center; }
+  .family__grid > * { min-width: 0; }
+  @media (min-width: 900px) { .family__grid { grid-template-columns: 0.6fr 1.4fr; gap: 5rem; } }
+  .family__img { width: min(100%, 22rem); aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; border-radius: var(--radius-lg); transform: skewY(-3deg); }
+  .family__lead { margin-top: 1rem; max-width: 46ch; font-size: var(--step-1); color: var(--color-text-muted); }
+  .family__list { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: var(--step-2); color: var(--color-text-muted); }
+  .family__new { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .1em; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .faq { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; align-items: start; } }
+
+  /* DÓNDE */
+  .where { display: grid; gap: 3rem; }
+  .where > * { min-width: 0; }
+  @media (min-width: 900px) { .where { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
+  .where__addr { margin-top: 1rem; font-size: var(--step-1); color: var(--color-text-muted); }
+  .where__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (max-width: 520px) { .where__actions > :global(a) { flex: 1 1 100%; padding-inline: 1rem; font-size: var(--step-0); } }
+  .where__hours { margin-top: 2.5rem; max-width: 26rem; }
+</style>
