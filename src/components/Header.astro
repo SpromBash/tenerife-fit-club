@@ -25,17 +25,22 @@ import logo from "../assets/logo.jpg";
 
     <div class="flex items-center gap-2">
       {site.themeToggle && <ThemeToggle />}
-      <Button href={site.cta.href} size="sm" class="whitespace-nowrap lg:min-h-12 lg:px-6">{site.cta.label}</Button>
+      <!-- En móvil la inscripción va en la portada y en la barra de abajo; en escritorio el botón aparece al pasar la portada. -->
+      <Button href={site.cta.href} size="sm" class="hdr__cta max-lg:hidden whitespace-nowrap lg:min-h-12 lg:px-6">{site.cta.label}</Button>
       {site.nav.length > 0 && (
-        <details class="relative lg:hidden">
-          <summary class="list-none cursor-pointer grid place-items-center size-11 rounded-md border border-border" aria-label="Abrir menú">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <details class="mnav lg:hidden" data-mnav>
+          <summary class="mnav__btn list-none cursor-pointer grid place-items-center size-11 rounded-md border border-border" aria-label="Menú">
+            <svg class="mnav__open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <svg class="mnav__close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </summary>
-          <ul class="absolute right-0 mt-2 w-56 rounded-md border border-border bg-surface p-2 shadow-lg">
-            {site.nav.map((item) => (
-              <li><a href={url(item.href)} class="block rounded-sm px-3 py-3 no-underline hover:bg-surface-2">{item.label}</a></li>
-            ))}
-          </ul>
+          <nav class="mnav__panel" aria-label="Principal (móvil)">
+            <ol class="mnav__list">
+              {site.nav.map((item, i) => (
+                <li style={`--i:${i}`}><a href={url(item.href)} data-nav={item.href}><span class="mnav__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{item.label}</a></li>
+              ))}
+            </ol>
+            <p class="mnav__info"><strong>{site.address.street}</strong> · La Cuesta<br />Lunes a sábado · 9:00–12:00 y 18:00–21:00<br /><a href={`tel:${site.phone?.replace(/s/g, "")}`}>{site.phone}</a></p>
+          </nav>
         </details>
       )}
     </div>
@@ -60,6 +65,35 @@ import logo from "../assets/logo.jpg";
   /* Logo con un halo cálido, como el neón de las fotos. */
   .hdr__logo img { box-shadow: 0 0 0 2px oklch(0.66 0.2 40 / .0); transition: box-shadow var(--duration-base), width .3s, height .3s; }
   .hdr__logo:hover img { box-shadow: 0 0 0 2px oklch(0.66 0.2 40), 0 0 18px oklch(0.66 0.2 40 / .7); }
+  /* Botón de la cabecera (escritorio): aparece cuando el de la portada ya no se ve. */
+  :global(html.js:not(.cta-on) .hdr__cta) { opacity: 0; visibility: hidden; transform: translateY(-4px); }
+  :global(.hdr__cta) { transition: opacity var(--duration-base), transform var(--duration-base), visibility var(--duration-base); }
+
+  /* Menú móvil: panel a todo el ancho con la voz de la marca. */
+  .mnav__close { display: none; }
+  .mnav[open] .mnav__open { display: none; }
+  .mnav[open] .mnav__close { display: block; }
+  .mnav[open] .mnav__btn { border-color: oklch(0.66 0.2 40); box-shadow: 0 0 14px oklch(0.66 0.2 40 / .45); }
+  .mnav__panel {
+    position: fixed; inset-inline: 0; top: 4rem; height: calc(100dvh - 4rem); overflow-y: auto; display: flex; flex-direction: column;
+    background: var(--color-bg); padding: 1rem clamp(1.25rem, 5vw, 2rem) 2rem; animation: mnav-in var(--duration-base) var(--ease-out);
+  }
+  .mnav__panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--gradient-brand); box-shadow: 0 0 14px oklch(0.66 0.2 40 / .6); }
+  .mnav__list li { border-bottom: 1px solid var(--color-border); animation: mnav-item .35s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms + 60ms); }
+  .mnav__list a {
+    display: flex; align-items: baseline; gap: 1rem; padding-block: 1.05rem; text-decoration: none; color: var(--color-text);
+    font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: var(--step-2); line-height: 1.1; letter-spacing: -0.02em;
+  }
+  .mnav__num { font-size: var(--step--1); background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 1.6rem; }
+  .mnav__list a[aria-current="true"] .mnav__num, .mnav__list a:active { filter: drop-shadow(0 0 8px oklch(0.66 0.2 40 / .7)); }
+  .mnav__info { margin-top: auto; padding-top: 2rem; font-size: var(--step--1); color: var(--color-text-muted); line-height: 1.6; animation: mnav-item .35s var(--ease-out) both; animation-delay: 300ms; }
+  .mnav__info strong { color: var(--color-text); }
+  .mnav__info a { color: var(--color-text); }
+  :global(html.mnav-open) { overflow: hidden; }
+  @keyframes mnav-in { from { opacity: 0; transform: translateY(-8px); } }
+  @keyframes mnav-item { from { opacity: 0; transform: translateX(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .mnav__panel, .mnav__list li { animation: none; } }
+
   /* Al bajar, la cabecera se compacta para dejar sitio al contenido. */
   @media (min-width: 1024px) {
     :global(header.is-scrolled) [data-header-bar] { height: 4.5rem; }
@@ -71,6 +105,23 @@ import logo from "../assets/logo.jpg";
   const onScroll = () => header?.classList.toggle("is-scrolled", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+  // Botones de inscripción: mientras se ve el de la portada, no se repite en la cabecera ni en la barra de abajo.
+  // Tampoco al final, donde ya están los botones de inscribirse y llamar.
+  const heroCta = document.querySelector(".hero__actions"), endCta = document.querySelector(".where__actions");
+  if (heroCta && "IntersectionObserver" in window) {
+    let heroGone = false, endSeen = false;
+    const set = () => document.documentElement.classList.toggle("cta-on", heroGone && !endSeen);
+    new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(heroCta);
+    if (endCta) new IntersectionObserver(([e]) => { endSeen = e.isIntersecting; set(); }).observe(endCta);
+  } else document.documentElement.classList.add("cta-on");
+  // Menú móvil: se cierra al elegir una opción, al tocar fuera o con Escape.
+  const mnav = document.querySelector<HTMLDetailsElement>("[data-mnav]");
+  if (mnav) {
+    mnav.addEventListener("toggle", () => document.documentElement.classList.toggle("mnav-open", mnav.open));
+    mnav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (mnav.open = false)));
+    document.addEventListener("click", (e) => { if (mnav.open && !mnav.contains(e.target as Node)) mnav.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mnav.open) { mnav.open = false; mnav.querySelector("summary")?.focus(); } });
+  }
   // Marca en el menú la sección que se está viendo.
   const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav]")];
   const targets = links.map((a) => document.querySelector<HTMLElement>(a.dataset.nav!)).filter(Boolean) as HTMLElement[];

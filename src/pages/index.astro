@@ -404,8 +404,12 @@ const jsonLd = [
     const showBtn = () => { playBtn.hidden = !v.paused; };
     v.addEventListener("play", showBtn); v.addEventListener("pause", showBtn);
     playBtn.addEventListener("click", () => v.play().catch(() => {}));
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); v.removeAttribute("autoplay"); }
-    else v.play().catch(() => {});
+    const tryPlay = () => { if (v.paused) v.play().catch(() => {}); };
+    tryPlay();
+    // Si el navegador lo bloqueó, arranca con el primer toque o tecla en cualquier parte de la página.
+    for (const ev of ["pointerdown", "touchend", "keydown"]) addEventListener(ev, tryPlay, { once: true, passive: true });
+    // Y vuelve a intentarlo cada vez que el vídeo entra en pantalla.
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => e.isIntersecting && tryPlay()).observe(v);
     setTimeout(showBtn, 1500); // si a los 1,5 s sigue parado, es que el navegador lo ha bloqueado
   }
 
