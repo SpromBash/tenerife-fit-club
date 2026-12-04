@@ -5,7 +5,7 @@ import type { SiteConfig } from "./lib/types";
 export const site: SiteConfig = {
   fictitious: true,
   lang: "es",
-  url: "https://example.com", // EJEMPLO: dominio o GitHub Pages
+  url: "https://sprombash.github.io", // GitHub Pages (demo); cambiar si se compra dominio
   name: "Tenerife Fit Club",
   tagline: "Entreno en grupo con coach en La Cuesta",
   description: "Club de entreno en grupo con coach en La Cuesta (La Laguna). Para todas las edades y niveles, también si nunca has pisado un gimnasio. Inscríbete por WhatsApp.",

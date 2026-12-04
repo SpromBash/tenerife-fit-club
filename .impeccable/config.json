@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-04T11:27:14.596Z",
         "reason": "Marca FitClub: logo y miamifit.club usan texto con degradado amarillo-rojo en la última palabra del H1 (styles/fitclub.md, ANALISIS-ESTETICA.md)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-12-04T11:31:57.702Z",
+        "reason": "Marca FitClub: la clase .text-brand reproduce el degradado del logo (styles/fitclub.md, ANALISIS-ESTETICA.md)"
       }
     ]
   }
