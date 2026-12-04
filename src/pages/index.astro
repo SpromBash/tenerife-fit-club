@@ -52,9 +52,12 @@ const jsonLd = [
       </div>
       <div class="hero__visual">
         <div class="hero__frame neon">
-          <video class="hero__img" muted loop playsinline preload="metadata" poster={url("/video/hero-poster.webp")} aria-label="Clase en grupo bajo las luces LED en otro club de la familia FitClub" data-hero-video>
+          <video class="hero__img" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster={url("/video/hero-poster.webp")} aria-label="Clase en grupo bajo las luces LED en otro club de la familia FitClub" data-hero-video>
             <source src={url("/video/hero-led.mp4")} type="video/mp4" />
           </video>
+          <button type="button" class="hero__play" data-hero-play hidden aria-label="Reproducir vídeo">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          </button>
         </div>
         <p class="hero__tag">Vídeo de otro club de la familia FitClub · el de La Cuesta, en obras</p>
       </div>
@@ -229,6 +232,9 @@ const jsonLd = [
   .hero__note { margin-top: 1rem; font-size: var(--step--1); color: var(--color-text-muted); }
   .hero__visual { position: relative; justify-self: center; width: min(100%, 26rem); }
   .hero__frame { position: relative; border-radius: var(--radius-lg); transform: skewY(-3deg); box-shadow: var(--shadow-lg); }
+  .hero__play { position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--gradient-brand); color: var(--color-on-accent); box-shadow: 0 0 0 6px oklch(0 0 0 / .35), 0 0 30px oklch(0.66 0.2 40 / .7); cursor: pointer; }
+  .hero__play[hidden] { display: none; }
+  .hero__play svg { margin-left: 3px; }
   .hero__img { display: block; border-radius: inherit; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--color-surface-2); }
 
   /* CUENTA ATRÁS (se oculta sola al pasar la fecha; sin JS no aparece) */
@@ -390,9 +396,18 @@ const jsonLd = [
 </style>
 
 <script>
-  // Vídeo del hero: solo se reproduce si el visitante no pidió menos movimiento; si no, queda el póster.
+  // Vídeo del hero. Algunos navegadores (Brave en móvil, iPhone en ahorro de batería) bloquean la
+  // reproducción automática: entonces queda el póster con un botón para reproducirlo a mano.
   const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
-  if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+  const playBtn = document.querySelector<HTMLButtonElement>("[data-hero-play]");
+  if (v && playBtn) {
+    const showBtn = () => { playBtn.hidden = !v.paused; };
+    v.addEventListener("play", showBtn); v.addEventListener("pause", showBtn);
+    playBtn.addEventListener("click", () => v.play().catch(() => {}));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); v.removeAttribute("autoplay"); }
+    else v.play().catch(() => {});
+    setTimeout(showBtn, 1500); // si a los 1,5 s sigue parado, es que el navegador lo ha bloqueado
+  }
 
   // Cuenta atrás hasta la apertura (desaparece sola cuando llega la fecha).
   const box = document.querySelector<HTMLElement>("[data-count]");
