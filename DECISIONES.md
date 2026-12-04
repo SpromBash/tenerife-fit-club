@@ -16,3 +16,10 @@
 
 ## Datos de ejemplo pendientes (buscar `EJEMPLO` en `src/`)
 - Dirección exacta, teléfono y WhatsApp de la empresa, horario y clases, precios, fecha de apertura, Instagram de Tenerife, titular y NIF.
+
+## Mejoras pendientes
+- **Dominio propio (2026-12-04, en espera).** Ahora la web vive en https://sprombash.github.io/tenerife-fit-club/ y el QR del folleto (`briefing/tenerife-fit-club/qr/`) apunta ahí con `?utm_source=folleto`. Cuando el cliente compre el dominio:
+  1. `src/site.ts` → `url` con el dominio; en `.github/workflows/pages.yml` quitar `SITE_URL`/`BASE_PATH` (sin subcarpeta) y añadir `public/CNAME` con el dominio.
+  2. DNS del dominio hacia GitHub Pages (registros A/AAAA de Pages o CNAME a `sprombash.github.io`) y en Settings → Pages poner el dominio y activar HTTPS.
+  3. Rehacer el QR con la URL nueva (`https://<dominio>/?utm_source=folleto`). **Antes de imprimir los folletos definitivos.**
+  4. Publicar: `gh workflow run pages.yml -R SpromBash/tenerife-fit-club`.
