@@ -9,23 +9,23 @@ import { Image } from "astro:assets";
 import logo from "../assets/logo.jpg";
 ---
 <header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
-  <div class="container-page flex h-16 items-center justify-between gap-4">
-    <a href={url("/")} class="flex items-center gap-3 no-underline min-w-0">
+  <div class="container-page flex h-16 lg:h-24 items-center justify-between gap-4 transition-[height] duration-300" data-header-bar>
+    <a href={url("/")} class="hdr__logo flex items-center gap-3 no-underline min-w-0">
       <!-- El logo es un círculo negro sobre fondo blanco: el recorte circular quita las esquinas. -->
-      <Image src={logo} alt={site.name} width={96} height={96} class="size-12 shrink-0 rounded-full" loading="eager" />
+      <Image src={logo} alt={site.name} width={160} height={160} class="size-12 lg:size-[4.5rem] shrink-0 rounded-full transition-[width,height] duration-300" loading="eager" />
     </a>
 
     <nav aria-label="Principal" class="hidden lg:block">
-      <ul class="flex items-center gap-7 text-step--1">
+      <ul class="hdr__nav flex items-center gap-6 xl:gap-9 whitespace-nowrap">
         {site.nav.map((item) => (
-          <li><a href={url(item.href)} class="no-underline text-text-muted hover:text-text transition-colors">{item.label}</a></li>
+          <li><a href={url(item.href)} data-nav={item.href}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
     <div class="flex items-center gap-2">
       {site.themeToggle && <ThemeToggle />}
-      <Button href={site.cta.href} size="sm" class="whitespace-nowrap">{site.cta.label}</Button>
+      <Button href={site.cta.href} size="sm" class="whitespace-nowrap lg:min-h-12 lg:px-6">{site.cta.label}</Button>
       {site.nav.length > 0 && (
         <details class="relative lg:hidden">
           <summary class="list-none cursor-pointer grid place-items-center size-11 rounded-md border border-border" aria-label="Abrir menú">
@@ -41,3 +41,43 @@ import logo from "../assets/logo.jpg";
     </div>
   </div>
 </header>
+
+<style>
+  /* Menú de escritorio con la voz de la marca: cursiva gruesa en mayúsculas y un subrayado de neón. */
+  .hdr__nav a {
+    position: relative; display: inline-block; padding-block: .5rem; text-decoration: none;
+    font-family: var(--font-display); font-weight: 800; font-style: italic; text-transform: uppercase;
+    font-size: var(--step--1); letter-spacing: .03em; color: var(--color-text-muted); transition: color var(--duration-fast);
+  }
+  @media (min-width: 1280px) { .hdr__nav a { font-size: var(--step-0); } }
+  .hdr__nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px;
+    background: var(--gradient-brand); box-shadow: 0 0 10px oklch(0.66 0.2 40 / .8), 0 0 22px oklch(0.6 0.23 28 / .5);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--duration-base) var(--ease-out);
+  }
+  .hdr__nav a:hover, .hdr__nav a[aria-current="true"] { color: var(--color-text); }
+  .hdr__nav a:hover::after, .hdr__nav a[aria-current="true"]::after { transform: scaleX(1); }
+  /* Logo con un halo cálido, como el neón de las fotos. */
+  .hdr__logo img { box-shadow: 0 0 0 2px oklch(0.66 0.2 40 / .0); transition: box-shadow var(--duration-base), width .3s, height .3s; }
+  .hdr__logo:hover img { box-shadow: 0 0 0 2px oklch(0.66 0.2 40), 0 0 18px oklch(0.66 0.2 40 / .7); }
+  /* Al bajar, la cabecera se compacta para dejar sitio al contenido. */
+  @media (min-width: 1024px) {
+    :global(header.is-scrolled) [data-header-bar] { height: 4.5rem; }
+    :global(header.is-scrolled) .hdr__logo img { width: 3.5rem; height: 3.5rem; }
+  }
+</style>
+<script>
+  const header = document.querySelector("header");
+  const onScroll = () => header?.classList.toggle("is-scrolled", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  // Marca en el menú la sección que se está viendo.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav]")];
+  const targets = links.map((a) => document.querySelector<HTMLElement>(a.dataset.nav!)).filter(Boolean) as HTMLElement[];
+  if ("IntersectionObserver" in window && targets.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.dataset.nav === "#" + e.target.id)));
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
